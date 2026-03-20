@@ -1,0 +1,16 @@
+CREATE TABLE currency_entry (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    entry_date DATE NOT NULL,
+    total_amount INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE currency_entry_detail (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    entry_id INT NOT NULL,
+    note_value INT NOT NULL,
+    quantity INT NOT NULL,
+    amount INT NOT NULL,
+    FOREIGN KEY (entry_id) REFERENCES currency_entry(id)
+        ON DELETE CASCADE
+);
